@@ -411,6 +411,66 @@
         .carrusel-foto-wrap.girando{animation:none}
         .btn-ruleta.girando svg{animation:none}
       }
+
+      /* ---------- Armador de pedido ---------- */
+      .armador-box{
+        background:var(--papel);
+        border:2px solid rgba(249,109,0,.35);border-radius:24px;
+        padding:1.6rem 1.1rem;box-shadow:var(--sombra);margin-top:1.1rem;
+      }
+      .paso{margin-top:1.6rem}
+      .paso.primero{margin-top:.2rem}
+      .paso-titulo{
+        display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:0;
+        font-weight:800;font-size:1.06rem;color:var(--tinta);text-align:left;
+      }
+      .paso-num{
+        width:28px;height:28px;flex:none;border-radius:50%;
+        background:var(--rojo);color:#fff;display:grid;place-items:center;
+        font-family:"Bungee",cursive;font-weight:400;font-size:.85rem;
+      }
+      .paso-titulo .opcional{
+        font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+        background:#ffe9c9;color:#8a4b00;border-radius:999px;padding:.22rem .6rem;
+      }
+      .paso-nota{margin:.4rem 0 0 2.4rem;color:var(--tinta-suave);font-weight:600;font-size:.88rem;text-align:left}
+      .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+      .chip{
+        border:2px solid rgba(156,13,2,.35);background:#fff;color:var(--tinta);
+        border-radius:999px;padding:.55rem 1rem;font-family:"Archivo",sans-serif;
+        font-weight:700;font-size:.95rem;cursor:pointer;
+        transition:background .15s,color .15s,border-color .15s,transform .1s;
+      }
+      .chip:hover{border-color:var(--rojo);transform:translateY(-1px)}
+      .chip.sel{background:var(--rojo);border-color:var(--rojo-osc);color:#fff}
+      .chip .chip-precio{font-weight:800;color:var(--rojo-osc);margin-left:.3rem}
+      .chip.sel .chip-precio{color:var(--amarillo-claro)}
+      .tam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:.85rem}
+      @media (min-width:640px){.tam-grid{grid-template-columns:repeat(5,1fr)}}
+      .tam{
+        border:2px solid rgba(156,13,2,.35);background:#fff;border-radius:14px;
+        padding:.7rem .5rem;cursor:pointer;text-align:center;font-family:"Archivo",sans-serif;
+        transition:background .15s,border-color .15s,transform .1s;
+      }
+      .tam:hover{border-color:var(--rojo);transform:translateY(-1px)}
+      .tam small{display:block;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
+      .tam b{font-family:"Bungee",cursive;font-weight:400;font-size:1.22rem;color:var(--rojo-osc)}
+      .tam.sel{background:var(--amarillo);border-color:var(--rojo)}
+      .tam.sel small{color:var(--rojo-prof)}
+      .comp-grupo{margin-top:1.05rem;text-align:left}
+      .comp-grupo-label{font-weight:800;letter-spacing:.14em;font-size:.74rem;text-transform:uppercase;color:var(--naranja);margin:0}
+      .comp-grupo .chips{margin-top:.5rem}
+      .resumen{
+        margin-top:1.8rem;background:#fff3d9;border:2px dashed rgba(216,35,13,.4);
+        border-radius:16px;padding:1rem 1.1rem;text-align:left;
+      }
+      .resumen h4{margin:0 0 .45rem;font-family:"Bungee",cursive;font-weight:400;color:var(--rojo-osc);font-size:1rem}
+      .resumen-linea{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-size:.95rem;padding:.22rem 0}
+      .resumen-linea span:last-child{font-weight:800;white-space:nowrap}
+      .resumen-total{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:2px solid rgba(156,13,2,.2);margin-top:.55rem;padding-top:.6rem;font-size:1.05rem;font-weight:800}
+      .resumen-total b{font-family:"Bungee",cursive;font-weight:400;color:var(--rojo);font-size:1.4rem}
+      .resumen-vacio{color:var(--tinta-suave);font-weight:600;font-size:.92rem;margin:0}
+      .btn-wa-armador[aria-disabled="true"]{opacity:.55}
     </style>
   </head>
   <body>
@@ -449,6 +509,10 @@
         <a class="pill" href="#rueda">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
           La Rueda
+        </a>
+        <a class="pill" href="#armador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7 h9 M19 7 h1 M4 17 h3 M13 17 h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+          Arma tu pedido
         </a>
         <a class="pill" href="#especialidades">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 l2.5 5.3 5.8.7-4.3 4 1.1 5.7 L12 15.9 6.9 18.7 8 13 3.7 9 l5.8-.7 Z"/></svg>
@@ -626,6 +690,41 @@
           </button>
           <p class="carrusel-aviso" id="carruselAviso" aria-live="polite"></p>
           <div class="carrusel-dots" id="carruselDots" role="tablist" aria-label="Elegir pizza del top"></div>
+        </div>
+      </section>
+
+      <!-- ============ ARMADOR ============ -->
+      <section id="armador">
+        <div class="sec-head reveal">
+          <div class="sec-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7 h9 M19 7 h1 M4 17 h3 M13 17 h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+          </div>
+          <div>
+            <h2>Arma tu pedido</h2>
+            <p class="sec-sub">Elige tu pizza del 2x1, agrégale los complementos que quieras y mándalo por WhatsApp.</p>
+          </div>
+        </div>
+        <div class="armador-box reveal">
+          <div class="paso primero">
+            <h3 class="paso-titulo"><span class="paso-num">1</span> Elige tu especialidad</h3>
+            <div class="chips" id="armEsp" role="group" aria-label="Especialidades del 2x1"></div>
+          </div>
+          <div class="paso">
+            <h3 class="paso-titulo"><span class="paso-num">2</span> Elige el tamaño</h3>
+            <p class="paso-nota">Precios del 2x1: por este precio te llevas dos pizzas de la misma especialidad y tamaño.</p>
+            <div class="tam-grid" id="armTam" role="group" aria-label="Tamaños del 2x1"></div>
+          </div>
+          <div class="paso">
+            <h3 class="paso-titulo"><span class="paso-num">3</span> Agrega complementos <span class="opcional">Opcional</span></h3>
+            <p class="paso-nota">Puedes pedir más de uno a la vez; cada uno suma su precio al total. Toca de nuevo un complemento para quitarlo.</p>
+            <div id="armComp"></div>
+          </div>
+          <div class="resumen" id="armResumen" aria-live="polite"></div>
+          <a class="btn-wa-carrusel btn-wa-armador" id="armadorWa" href="#armador" aria-disabled="true" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.5 0 .1 0 .7-.2 1.2Z"/></svg>
+            Pedir por WhatsApp
+          </a>
+          <p class="carrusel-aviso" id="armadorAviso" aria-live="polite"></p>
         </div>
       </section>
 
@@ -1005,6 +1104,208 @@
 
         // Render inicial (ya viene Peperoni en el HTML, sincronizamos píldoras y dots)
         render(0, true);
+      })();
+    </script>
+    <script>
+      (function () {
+        var WA_BASE = "https://wa.me/522216916783?text=";
+        var ESP = ["Peperoni", "D'Carlos Especial", "Hawaiana Tradicional", "Hawaiana Internacional", "Al Pastor", "Mexicana", "Oriental", "Ranchera", "Cubana", "Carnes Frías", "Costilla BBQ", "Atún Especial", "Clásica", "Champeroni", "Chistorra", "Toluqueña", "Vegetariana"];
+        var TAM = [
+          { n: "Chica", p: 185 },
+          { n: "Mediana", p: 270 },
+          { n: "Grande", p: 310 },
+          { n: "Familiar", p: 365 },
+          { n: "Jumbo", p: 470 }
+        ];
+        var COMP_GRUPOS = [
+          { label: "Espaguetti", items: [
+            { n: "Spaguetti Blanco", p: 60 },
+            { n: "Spaguetti Campestre", p: 85 },
+            { n: "Spaguetti a la Boloñesa", p: 90 }
+          ]},
+          { label: "Papas", items: [
+            { n: "Papas a la Francesa", p: 55 }
+          ]},
+          { label: "Alitas · orden de 9 piezas", items: [
+            { n: "Alitas Mango Habanero", p: 130 },
+            { n: "Alitas Búfalo", p: 130 },
+            { n: "Alitas BBQ", p: 130 }
+          ]},
+          { label: "Empanadas", items: [
+            { n: "Empanada de Camarón", p: 80 },
+            { n: "Empanada Hawaiana", p: 75 },
+            { n: "Empanada de Pollo", p: 70 },
+            { n: "Empanada de Jamón", p: 70 },
+            { n: "Empanada de Peperoni", p: 70 }
+          ]}
+        ];
+
+        var espEl = document.getElementById("armEsp");
+        var tamEl = document.getElementById("armTam");
+        var compEl = document.getElementById("armComp");
+        var resumenEl = document.getElementById("armResumen");
+        var waEl = document.getElementById("armadorWa");
+        var avisoEl = document.getElementById("armadorAviso");
+        if (!espEl || !tamEl || !compEl || !waEl) return;
+
+        var selEsp = null, selTam = null, selComps = [];
+
+        function marcarGrupo(botones, elegido) {
+          botones.forEach(function (b) {
+            var on = b === elegido;
+            b.classList.toggle("sel", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+
+        // Paso 1: especialidades
+        var espBtns = ESP.map(function (nombre) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = nombre;
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            selEsp = nombre;
+            marcarGrupo(espBtns, b);
+            avisoEl.textContent = "";
+            actualizar();
+          });
+          espEl.appendChild(b);
+          return b;
+        });
+
+        // Paso 2: tamaños con precio del 2x1
+        var tamBtns = TAM.map(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "tam";
+          b.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-label", "Tamaño " + t.n + ", $" + t.p + " en el 2x1");
+          var s = document.createElement("small");
+          s.textContent = t.n;
+          var precio = document.createElement("b");
+          precio.textContent = "$" + t.p;
+          b.appendChild(s);
+          b.appendChild(precio);
+          b.addEventListener("click", function () {
+            selTam = t;
+            marcarGrupo(tamBtns, b);
+            avisoEl.textContent = "";
+            actualizar();
+          });
+          tamEl.appendChild(b);
+          return b;
+        });
+
+        // Paso 3: complementos opcionales, se pueden elegir varios (empieza en "Sin complemento")
+        var sinBtn = document.createElement("button");
+        sinBtn.type = "button";
+        sinBtn.className = "chip sel";
+        sinBtn.textContent = "Sin complemento";
+        sinBtn.setAttribute("aria-pressed", "true");
+        var filaSin = document.createElement("div");
+        filaSin.className = "chips";
+        filaSin.style.marginTop = ".85rem";
+        filaSin.appendChild(sinBtn);
+        compEl.appendChild(filaSin);
+
+        var compBtns = [];
+        function sincronizarComps() {
+          var hay = selComps.length > 0;
+          sinBtn.classList.toggle("sel", !hay);
+          sinBtn.setAttribute("aria-pressed", hay ? "false" : "true");
+        }
+        sinBtn.addEventListener("click", function () {
+          selComps = [];
+          compBtns.forEach(function (b) {
+            b.classList.remove("sel");
+            b.setAttribute("aria-pressed", "false");
+          });
+          sincronizarComps();
+          actualizar();
+        });
+        COMP_GRUPOS.forEach(function (g) {
+          var grupo = document.createElement("div");
+          grupo.className = "comp-grupo";
+          var lab = document.createElement("p");
+          lab.className = "comp-grupo-label";
+          lab.textContent = g.label;
+          grupo.appendChild(lab);
+          var fila = document.createElement("div");
+          fila.className = "chips";
+          g.items.forEach(function (it) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.setAttribute("aria-pressed", "false");
+            b.appendChild(document.createTextNode(it.n));
+            var pr = document.createElement("span");
+            pr.className = "chip-precio";
+            pr.textContent = "$" + it.p;
+            b.appendChild(pr);
+            b.addEventListener("click", function () {
+              var pos = selComps.indexOf(it);
+              if (pos >= 0) {
+                selComps.splice(pos, 1);
+                b.classList.remove("sel");
+                b.setAttribute("aria-pressed", "false");
+              } else {
+                selComps.push(it);
+                b.classList.add("sel");
+                b.setAttribute("aria-pressed", "true");
+              }
+              sincronizarComps();
+              actualizar();
+            });
+            fila.appendChild(b);
+            compBtns.push(b);
+          });
+          grupo.appendChild(fila);
+          compEl.appendChild(grupo);
+        });
+
+        function actualizar() {
+          var completo = !!(selEsp && selTam);
+          var total = 0;
+          var html = "<h4>Tu pedido</h4>";
+          if (completo) {
+            total += selTam.p;
+            html += '<div class="resumen-linea"><span>Pizza ' + selEsp + " · " + selTam.n + ' (2x1)</span><span>$' + selTam.p + "</span></div>";
+          } else {
+            html += '<p class="resumen-vacio">Elige tu especialidad y el tamaño para completar tu pedido.</p>';
+          }
+          selComps.forEach(function (c) {
+            total += c.p;
+            html += '<div class="resumen-linea"><span>' + c.n + '</span><span>$' + c.p + "</span></div>";
+          });
+          if (completo) {
+            html += '<div class="resumen-total"><span>Total</span><b>$' + total + "</b></div>";
+            var msg = "Hola D'Carlos Pizza, quiero hacer un pedido:\n" +
+              "Pizza: " + selEsp + ", tamaño " + selTam.n + " (2x1) — $" + selTam.p + "\n";
+            if (selComps.length) {
+              msg += "Complementos:\n" + selComps.map(function (c) { return "- " + c.n + " — $" + c.p; }).join("\n") + "\n";
+            }
+            msg += "Total: $" + total;
+            waEl.href = WA_BASE + encodeURIComponent(msg);
+            waEl.removeAttribute("aria-disabled");
+          } else {
+            waEl.href = "#armador";
+            waEl.setAttribute("aria-disabled", "true");
+          }
+          resumenEl.innerHTML = html;
+        }
+
+        waEl.addEventListener("click", function (e) {
+          if (!selEsp || !selTam) {
+            e.preventDefault();
+            avisoEl.textContent = !selEsp && !selTam
+              ? "Te falta elegir la especialidad y el tamaño."
+              : (!selEsp ? "Te falta elegir la especialidad." : "Te falta elegir el tamaño.");
+          }
+        });
+
+        actualizar();
       })();
     </script>
   </body>
